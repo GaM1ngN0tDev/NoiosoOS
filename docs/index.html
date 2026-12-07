@@ -19,48 +19,64 @@
   </div>
 </nav>
 
-<main class="wrap">
-  <header class="hero">
-    <h1>Welcome to NoiosoOS</h1>
+<main>
+  <header class="wrap hero">
+    <h1>Welcome to<br>NoiosoOS</h1>
     <p class="lede">A minimalist, privacy-first Android operating system, built to protect your data and save you from screen addiction.</p>
-    <a class="btn" href="devices/">See devices</a>
-    <a class="btn ghost" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">Source on GitHub</a>
+    <div>
+      <a class="btn" href="devices/">See devices</a>
+      <a class="btn ghost" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
   </header>
 
-  <section id="why">
-    <h2>Why NoiosoOS?</h2>
-    <p>Modern smartphones are engineered to hijack your attention. NoiosoOS is Italian for “BoringOS”, and it is designed to do the opposite: give you your time back with hard-coded social media limits and a clean, distraction-free interface.</p>
-    <p>Combined with a minimalist launcher, it turns your phone back into a tool instead of an attention trap.</p>
+  <section id="why" class="wrap">
+    <div class="split">
+      <h2>Why NoiosoOS?</h2>
+      <div class="body">
+        <p>Modern smartphones are engineered to hijack your attention. NoiosoOS is Italian for “BoringOS”, and it is designed to do the opposite: give you your time back with hard-coded social media limits and a clean, distraction-free interface.</p>
+        <p>Combined with a minimalist launcher, it turns your phone back into a tool instead of an attention trap.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="rule">
-    <h2>The 10+5 rule</h2>
-    <p>By default, NoiosoOS limits your daily social media usage to 10 minutes. If you need more, you can ask for one final 5-minute extension. After those 15 minutes, social apps stay locked for the rest of the day. No overrides, no loops. You wait until tomorrow.</p>
+  <section id="rule" class="wrap">
+    <div class="split">
+      <h2>The 10+5 rule</h2>
+      <div class="body">
+        <p>By default, NoiosoOS limits your daily social media usage to 10 minutes. If you need more, you can ask for one final 5-minute extension. After those 15 minutes, social apps stay locked for the rest of the day. No overrides, no loops. You wait until tomorrow.</p>
+      </div>
+    </div>
     <div class="rule-bar" role="img" aria-label="A bar showing 10 minutes of daily use followed by a 5-minute extension"><div class="ten"></div><div class="five"></div></div>
     <div class="rule-key"><span>10 minutes</span><span>+5 once</span></div>
   </section>
 
-  <section id="apps">
-    <h2>The preinstalled app suite</h2>
-    <p>NoiosoOS replaces bloated stock apps with Material 3 AOSP variants and custom utilities.</p>
-    <ul class="list">
-      <li><div><h3>NoiosoTime</h3><p class="desc">The core system engine. Enforces the 10+5 minute daily lockout for social apps.</p></div><span class="badge">work in progress</span></li>
-      <li><div><h3>NoiosoHome</h3><p class="desc">The default launcher. Black background, white text, core apps up front, everything else sorted by usefulness instead of the alphabet.</p></div><span class="badge ready">beta, ready to try</span></li>
-      <li><div><h3>NoiosoPhone</h3><p class="desc">Dial pad, contacts, call log and a full in-call screen. Can be set as your default phone app.</p></div><span class="badge ready">ready to try</span></li>
-      <li><div><h3>NoiosoStore</h3><p class="desc">A privacy-respecting app repository, similar to Aurora Store, that encourages mindful downloading.</p></div><span class="badge">work in progress</span></li>
-      <li><div><h3>Browser</h3><p class="desc">A lightweight, Chromium-based browser with a minimal layout.</p></div></li>
-      <li><div><h3>Messages</h3><p class="desc">AOSP foundations with a Material 3 refresh.</p></div></li>
-      <li><div><h3>Settings</h3><p class="desc">A streamlined Android settings app, so you spend less time tweaking.</p></div></li>
-      <li><div><h3>Camera &amp; Gallery</h3><p class="desc">Clean, tracker-free AOSP tools for capturing and viewing your photos, with no cloud bloat.</p></div></li>
-      <li><div><h3>Timer &amp; Podcast</h3><p class="desc">Simple utilities with no algorithmic recommendations.</p></div></li>
-    </ul>
+  <section id="apps" class="wrap">
+    <div class="split">
+      <h2>The preinstalled app suite</h2>
+      <div class="body"><p>NoiosoOS replaces bloated stock apps with Material 3 AOSP variants and custom utilities.</p></div>
+    </div>
+    <div class="grid">
+      <div class="cell"><h3>NoiosoTime</h3><p class="desc">The core system engine. Enforces the 10+5 minute daily lockout for social apps.</p><div class="badge"><span>work in progress</span></div></div>
+      <div class="cell"><h3>NoiosoHome</h3><p class="desc">The default launcher. Black background, white text, core apps up front, everything else sorted by usefulness instead of the alphabet.</p><div class="badge"><span class="ready">beta, ready to try</span></div></div>
+      <div class="cell"><h3>NoiosoPhone</h3><p class="desc">Dial pad, contacts, call log and a full in-call screen. Can be set as your default phone app.</p><div class="badge"><span class="ready">ready to try</span></div></div>
+      <div class="cell"><h3>NoiosoStore</h3><p class="desc">A privacy-respecting app repository, similar to Aurora Store, that encourages mindful downloading.</p><div class="badge"><span>work in progress</span></div></div>
+      <div class="cell"><h3>Browser</h3><p class="desc">A lightweight, Chromium-based browser with a minimal layout.</p></div>
+      <div class="cell"><h3>Messages</h3><p class="desc">AOSP foundations with a Material 3 refresh.</p></div>
+      <div class="cell"><h3>Settings</h3><p class="desc">A streamlined Android settings app, so you spend less time tweaking.</p></div>
+      <div class="cell"><h3>Camera &amp; Gallery</h3><p class="desc">Clean, tracker-free AOSP tools for capturing and viewing your photos, with no cloud bloat.</p></div>
+      <div class="cell"><h3>Timer &amp; Podcast</h3><p class="desc">Simple utilities with no algorithmic recommendations.</p></div>
+    </div>
   </section>
 
-  <section id="status">
-    <h2>Project status</h2>
-    <p>NoiosoOS is a work in progress. Because of current hardware limitations, full OS compilation is on pause, and development is focused on the preinstalled app suite.</p>
-    <p>Help is welcome: contribute to the standalone app repositories, set up GitHub Actions to build system images remotely, or translate the launcher and app strings.</p>
-    <a class="btn ghost" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">Contribute on GitHub</a>
+  <section id="status" class="wrap">
+    <div class="split">
+      <h2>Project status</h2>
+      <div class="body">
+        <p>NoiosoOS is a work in progress. Because of current hardware limitations, full OS compilation is on pause, and development is focused on the preinstalled app suite.</p>
+        <p>Help is welcome: contribute to the standalone app repositories, set up GitHub Actions to build system images remotely, or translate the launcher and app strings.</p>
+        <a class="btn ghost" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">Contribute on GitHub</a>
+      </div>
+    </div>
   </section>
 </main>
 
