@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xiaomi Mi Mix 2 · Install · NoiosoOS</title>
+  <meta name="description" content="Xiaomi Mi Mix 2 on NoiosoOS: install.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ccircle cx='50' cy='50' r='9' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../../../">NoiosoOS</a>
+    <a class="tab" href="../../../devices/" aria-current="page">Devices</a>
+    <span class="spacer"></span>
+    <a class="tab" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<header class="wrap" style="padding-top:64px;padding-bottom:40px">
+  <div class="crumbs"><a href="../../../devices/">Devices</a> / Xiaomi Mi Mix 2</div>
+  <h1 style="font-size:clamp(40px,7vw,96px);margin:0">Xiaomi Mi Mix 2</h1>
+</header>
+<div class="subnav"><div class="wrap"><a href="../">Overview</a><a href="./" aria-current="page">Install</a><a href="../download/">Download</a></div></div>
+
+<main class="wrap" style="padding-top:64px;padding-bottom:96px">
+  <div class="notice"><p><strong>Draft guide.</strong> There is no NoiosoOS build for the Xiaomi Mi Mix 2 yet, so the final flashing commands are not written. Unlocking the bootloader <strong>erases all data</strong> and can void your warranty. Do this only on a phone you are happy to wipe, and at your own risk.</p></div>
+  <ol class="steps">
+    <li><h3>Before you start</h3>
+      <ul><li>Back up everything you want to keep. The steps below wipe the phone.</li>
+      <li>Charge the battery to at least 50%.</li>
+      <li>Have a computer and a good USB cable ready.</li></ul></li>
+    <li><h3>Link your Mi Account</h3>
+      <p>Sign in with a Mi Account on the phone. Then open Settings → Developer options → Mi Unlock status and add your account and device. Xiaomi enforces a waiting period before it allows unlocking, so start here early.</p></li>
+    <li><h3>Install the tools</h3>
+      <p>On your computer, install Android SDK Platform-Tools and Xiaomi's official Mi Unlock tool (Windows). Enable <strong>USB debugging</strong> in Developer options and check the connection:</p>
+      <pre><code>adb devices</code></pre></li>
+    <li><h3>Unlock the bootloader</h3>
+      <p>This erases all data. Power the phone off, then hold Volume Down and Power to enter fastboot mode. Connect it, run the Mi Unlock tool and follow its prompts. When it finishes, check the state:</p>
+      <pre><code>fastboot getvar unlocked</code></pre></li>
+    <li><h3>Flash NoiosoOS</h3>
+      <p>The final commands will be published here with the first build, so nothing can be flashed yet.</p>
+      <pre><code># flashing commands will be added with the first release</code></pre></li>
+    <li><h3>First boot</h3>
+      <p>Reboot the phone and set up NoiosoHome as your launcher. The first boot can take a few minutes.</p></li>
+  </ol>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>NoiosoOS is open source under the <a href="https://github.com/GaM1ngN0tDev/NoiosoOS/blob/main/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a>.</p>
+    <p>Independent project. Not affiliated with Google, Xiaomi or Android.</p>
+  </div>
+</footer>
+
+</body>
+</html>
