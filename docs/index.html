@@ -3,228 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NoiosoOS — a boring phone, on purpose</title>
-  <meta name="description" content="NoiosoOS is a minimal, distraction-free Android launcher and app suite. Black background, white text, nothing else.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22black%22/><circle cx=%2250%22 cy=%2250%22 r=%228%22 fill=%22white%22/></svg>">
-  
-  <!-- Modern minimalist typography -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #000000;
-      --fg: #f5f5f7;
-      --dim: #767676;
-      --line: #222222;
-      --mono: 'Geist Mono', ui-monospace, monospace;
-      --sans: 'Geist', -apple-system, system-ui, sans-serif;
-    }
-    
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    
-    body {
-      margin: 0; 
-      background: var(--bg); 
-      color: var(--fg);
-      font-family: var(--sans); 
-      font-size: 16px; 
-      line-height: 1.625;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    
-    a { 
-      color: var(--fg); 
-      text-underline-offset: 4px;
-      text-decoration-color: var(--dim);
-      transition: text-decoration-color 0.2s ease;
-    }
-    a:hover { text-decoration-color: var(--fg); }
-    
-    .wrap { max-width: 600px; margin: 0 auto; padding: 0 24px; }
-    
-    header.hero { padding: 120px 0 72px; border-bottom: 1px solid var(--line); }
-    
-    .kicker { font-family: var(--mono); font-size: 13px; color: var(--dim); margin: 0 0 20px; }
-    .kicker .cursor { 
-      display: inline-block; width: 7px; height: 14px; 
-      background: var(--fg); margin-left: 4px; 
-      animation: blink 1.1s steps(1) infinite; vertical-align: -2px; 
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-    
-    h1 { 
-      font-family: var(--mono); font-size: clamp(26px, 5vw, 36px); 
-      line-height: 1.3; margin: 0 0 24px; font-weight: 500; 
-      letter-spacing: -0.03em; 
-    }
-    
-    .lede { font-size: 18px; color: #b5b5b5; max-width: 46ch; margin: 0 0 40px; }
-    
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-    
-    .btn { 
-      font-family: var(--mono); font-size: 13px; padding: 10px 18px; 
-      border: 1px solid var(--fg); color: var(--fg); 
-      text-decoration: none; display: inline-block;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .btn:hover { background: var(--fg); color: #000; }
-    .btn.ghost { border-color: var(--line); color: var(--dim); }
-    .btn.ghost:hover { border-color: var(--fg); color: var(--fg); background: transparent; }
-    
-    section { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
-    section:last-of-type { border-bottom: none; }
-    
-    h2 { 
-      font-family: var(--mono); font-size: 13px; color: var(--dim); 
-      text-transform: lowercase; letter-spacing: 0.05em; 
-      margin: 0 0 32px; font-weight: 500; 
-    }
-    
-    p { margin: 0 0 16px; max-width: 54ch; color: #c5c5c5; }
-    p:last-child { margin-bottom: 0; }
-    
-    .apps { display: flex; flex-direction: column; }
-    .app-row { 
-      display: flex; justify-content: space-between; align-items: baseline; 
-      gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); 
-    }
-    .app-row:first-child { border-top: none; padding-top: 0; }
-    
-    .app-name { font-family: var(--mono); font-size: 15px; font-weight: 500; }
-    .app-desc { color: var(--dim); font-size: 14px; flex: 1; text-align: right; }
-    
-    .app-status { 
-      font-family: var(--mono); font-size: 11px; padding: 2px 8px; 
-      border: 1px solid var(--line); color: var(--dim); white-space: nowrap; 
-    }
-    .app-status.done { color: var(--fg); border-color: var(--fg); }
-    
-    ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-    ol.steps li { counter-increment: step; position: relative; padding-left: 36px; margin-bottom: 32px; }
-    ol.steps li:last-child { margin-bottom: 0; }
-    ol.steps li::before { 
-      content: counter(step); position: absolute; left: 0; top: 2px; 
-      font-family: var(--mono); font-size: 12px; color: var(--dim); 
-      border: 1px solid var(--line); width: 22px; height: 22px; 
-      display: flex; align-items: center; justify-content: center; 
-    }
-    ol.steps h3 { font-size: 16px; margin: 0 0 6px; font-weight: 500; }
-    ol.steps p { color: #a0a0a0; font-size: 14px; }
-    
-    .code-container { position: relative; margin-top: 12px; group: hover; }
-    pre { 
-      background: #080808; border: 1px solid var(--line); 
-      padding: 14px 16px; overflow-x: auto; 
-      font-family: var(--mono); font-size: 13px; color: #dcdcdc; 
-      margin: 0;
-    }
-    code { font-family: var(--mono); font-size: 0.92em; }
-    
-    .copy-btn {
-      position: absolute; right: 10px; top: 10px;
-      background: transparent; border: 1px solid var(--line);
-      color: var(--dim); font-family: var(--mono); font-size: 11px;
-      padding: 2px 6px; cursor: pointer; transition: all 0.2s ease;
-    }
-    .copy-btn:hover { border-color: var(--fg); color: var(--fg); }
-    
-    footer { padding: 48px 0 80px; border-top: 1px solid var(--line); }
-    footer p { color: var(--dim); font-size: 13px; margin: 0 0 8px; }
-    footer p:last-child { margin-bottom: 0; }
-    
-    @media (max-width: 520px) {
-      .app-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 0; }
-      .app-desc { text-align: left; font-size: 13px; }
-      .app-status { margin-top: 4px; }
-      header.hero { padding: 80px 0 48px; }
-    }
-  </style>
+  <title>Welcome to NoiosoOS</title>
+  <meta name="description" content="NoiosoOS is a minimalist, privacy-first Android operating system built to protect your data and save you from screen addiction.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ccircle cx='50' cy='50' r='9' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="wrap">
+<nav class="topbar" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="./">NoiosoOS</a>
+    <a class="tab" href="devices/">Devices</a>
+    <span class="spacer"></span>
+    <a class="tab" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<main class="wrap">
   <header class="hero">
-    <p class="kicker">NoiosoOS — an Android phone that does less<span class="cursor"></span></p>
-    <h1>Your phone, with the interesting parts removed.</h1>
-    <p class="lede">NoiosoOS is a black-and-white Android launcher and app suite built to hold your attention as little as possible. No icons, no feeds, no colors fighting for your eyes. Just what you came to do.</p>
-    <div class="cta-row">
-      <a class="btn" href="#get-started">Get started</a>
-      <a class="btn ghost" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">Source on GitHub</a>
-    </div>
+    <h1>Welcome to NoiosoOS</h1>
+    <p class="lede">A minimalist, privacy-first Android operating system, built to protect your data and save you from screen addiction.</p>
+    <a class="btn" href="devices/">See devices</a>
+    <a class="btn ghost" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">Source on GitHub</a>
   </header>
 
-  <section id="what">
-    <h2>what this is</h2>
-    <p>Most phones are designed to be looked at. NoiosoOS is designed to be looked away from. It's a set of small Android apps — a launcher, a phone dialer, and more coming — that replace the stock ones with something intentionally plain: black background, white text, nothing decorative.</p>
-    <p>It's not a full custom ROM (yet). Right now it's apps you install like any other, that you can set as your defaults — home screen and phone app — so the boring version is what you see first.</p>
+  <section id="why">
+    <h2>Why NoiosoOS?</h2>
+    <p>Modern smartphones are engineered to hijack your attention. NoiosoOS is Italian for “BoringOS”, and it is designed to do the opposite: give you your time back with hard-coded social media limits and a clean, distraction-free interface.</p>
+    <p>Combined with a minimalist launcher, it turns your phone back into a tool instead of an attention trap.</p>
+  </section>
+
+  <section id="rule">
+    <h2>The 10+5 rule</h2>
+    <p>By default, NoiosoOS limits your daily social media usage to 10 minutes. If you need more, you can ask for one final 5-minute extension. After those 15 minutes, social apps stay locked for the rest of the day. No overrides, no loops. You wait until tomorrow.</p>
+    <div class="rule-bar" role="img" aria-label="A bar showing 10 minutes of daily use followed by a 5-minute extension"><div class="ten"></div><div class="five"></div></div>
+    <div class="rule-key"><span>10 minutes</span><span>+5 once</span></div>
   </section>
 
   <section id="apps">
-    <h2>what's built</h2>
-    <div class="apps">
-      <div class="app-row">
-        <div class="app-name">NoiosoOS</div>
-        <div class="app-desc">The whole system, tying every app together.</div>
-        <div class="app-status">work in progress</div>
-      </div>
-      <div class="app-row">
-        <div class="app-name">NoiosoHome</div>
-        <div class="app-desc">Launcher. Core apps up front, everything else sorted by usefulness.</div>
-        <div class="app-status done">ready</div>
-      </div>
-      <div class="app-row">
-        <div class="app-name">NoiosoPhone</div>
-        <div class="app-desc">Dialer, contacts, and an intentionally plain in-call screen.</div>
-        <div class="app-status">work in progress</div>
-      </div>
-      <div class="app-row">
-        <div class="app-name">NoiosoTime</div>
-        <div class="app-desc">Daily limits for the apps that want your time back.</div>
-        <div class="app-status">planned</div>
-      </div>
-    </div>
+    <h2>The preinstalled app suite</h2>
+    <p>NoiosoOS replaces bloated stock apps with Material 3 AOSP variants and custom utilities.</p>
+    <ul class="list">
+      <li><div><h3>NoiosoTime</h3><p class="desc">The core system engine. Enforces the 10+5 minute daily lockout for social apps.</p></div><span class="badge">work in progress</span></li>
+      <li><div><h3>NoiosoHome</h3><p class="desc">The default launcher. Black background, white text, core apps up front, everything else sorted by usefulness instead of the alphabet.</p></div><span class="badge ready">beta, ready to try</span></li>
+      <li><div><h3>NoiosoPhone</h3><p class="desc">Dial pad, contacts, call log and a full in-call screen. Can be set as your default phone app.</p></div><span class="badge ready">ready to try</span></li>
+      <li><div><h3>NoiosoStore</h3><p class="desc">A privacy-respecting app repository, similar to Aurora Store, that encourages mindful downloading.</p></div><span class="badge">work in progress</span></li>
+      <li><div><h3>Browser</h3><p class="desc">A lightweight, Chromium-based browser with a minimal layout.</p></div></li>
+      <li><div><h3>Messages</h3><p class="desc">AOSP foundations with a Material 3 refresh.</p></div></li>
+      <li><div><h3>Settings</h3><p class="desc">A streamlined Android settings app, so you spend less time tweaking.</p></div></li>
+      <li><div><h3>Camera &amp; Gallery</h3><p class="desc">Clean, tracker-free AOSP tools for capturing and viewing your photos, with no cloud bloat.</p></div></li>
+      <li><div><h3>Timer &amp; Podcast</h3><p class="desc">Simple utilities with no algorithmic recommendations.</p></div></li>
+    </ul>
   </section>
 
-  <section id="get-started">
-    <h2>get started</h2>
-    <ol class="steps">
-      <li>
-        <h3>Clone the repository</h3>
-        <p>Each app lives in its own folder inside the monorepo.</p>
-        <div class="code-container">
-          <button class="copy-btn" onclick="copyCode(this)">copy</button>
-          <pre><code id="clone-cmd">git clone https://github.com/GaM1ngN0tDev/NoiosoOS.git</code></pre>
-        </div>
-      </li>
-      <li>
-        <h3>Open a folder in Android Studio</h3>
-        <p>Open <code>NoiosoHome</code> or <code>NoiosoPhone</code> as its own project — File → Open, point it at that folder.</p>
-      </li>
-      <li>
-        <h3>Build and install</h3>
-        <p>Run it on a device or emulator (minSdk 33). No extra setup, no accounts, no signup.</p>
-      </li>
-      <li>
-        <h3>Set it as default</h3>
-        <p>In NoiosoHome, press Home and choose it as your launcher. In NoiosoPhone, tap "set as default phone app" on the dial pad.</p>
-      </li>
-    </ol>
+  <section id="status">
+    <h2>Project status</h2>
+    <p>NoiosoOS is a work in progress. Because of current hardware limitations, full OS compilation is on pause, and development is focused on the preinstalled app suite.</p>
+    <p>Help is welcome: contribute to the standalone app repositories, set up GitHub Actions to build system images remotely, or translate the launcher and app strings.</p>
+    <a class="btn ghost" href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">Contribute on GitHub</a>
   </section>
+</main>
 
-  <section id="why">
-    <h2>why</h2>
-    <p>Phones optimize for being opened. This project doesn't — it optimizes for being put back down. If that sounds useful to you, it's free, open source, and yours to change.</p>
-  </section>
+<footer>
+  <div class="wrap">
+    <p>NoiosoOS is open source under the <a href="https://github.com/GaM1ngN0tDev/NoiosoOS/blob/main/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a>.</p>
+    <p>Independent project. Not affiliated with Google or Android.</p>
+  </div>
+</footer>
 
-  <footer>
-    <p>NoiosoOS is an independent, open source project. Not affiliated with Google or Android.</p>
-    <p><a href="https://github.com/GaM1ngN0tDev/NoiosoOS" target="_blank" rel="noopener">github.com/GaM1ngN0tDev/NoiosoOS</a></p>
-  </footer>
-</div>
-
-<script>
+</body>
+</html>
