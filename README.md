@@ -31,6 +31,8 @@ By default, NoiosoOS strictly limits your daily social media usage to **10 minut
 
 Combined with an integrated minimalist launcher, NoiosoOS turns your phone back into a utility tool, not an attention trap.
 
+You can actually get your privacy back by controlling the Settings → Privacy. There are a lot of permissions (sensors, Wi-Fi scanning, beacons, everything) that you can control. You can have a toggle in Quick Settings that kills your mic and camera (temporarily; when you toggle it off, it starts working again it won't auto destroy!) Or better, a toggle that kills WiFi, Bluetooth, and SIM (for better security, if you want))
+
 ---
 
 ## The preinstalled app suite
