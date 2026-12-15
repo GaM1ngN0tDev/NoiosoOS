@@ -15,7 +15,8 @@
   <img alt="license" src="https://img.shields.io/badge/license-Apache%202.0-6e6e6e">
 </p>
 
-> A minimalist, privacy-first Android operating system built to protect your data and save you from screen addiction.
+> A minimalist, privacy-first Android operating system built to protect your data and save you from screen addiction
+Built with the LineageOS source code.
 
 Modern smartphones are engineered to hijack your attention. **NoiosoOS** (Italian for *"BoringOS"*) is designed to do the exact opposite. It gives you your time back through aggressive, hard-coded social media limits and a clean, distraction free interface.
 
