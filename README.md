@@ -70,7 +70,7 @@ If you're an Android developer, ROM maintainer, or designer, you can help by:
 
 I'm still figuring out the visual language for the rest of the system, ideas and design feedback welcome too.
 
-Right now im finding a way to make a easy way to build NoiosoOS without any knowledge just a terminal CLI NoiosoOS-Builder CLI as i call it BYONO Build Your Own NoiosoOS Unofficial or Official Build (Official Build Must Follow The Rules Of You Dare Placing Something Like Malware You Will Be Banned From The Community) (NoiosoOS-Builder CLI is under construction)
+Right now I'm finding a way to make an easy way to build NoiosoOS without any knowledge, just a terminal CLI, NoiosoOS-Builder CLI as I call it, BYONO (Build Your Own NoiosoOS Unofficial or Official Build). Official builds must follow the rules: if you dare place something like malware, you will be banned from the community. (NoiosoOS-Builder CLI is under construction.)
 
 ---
 
